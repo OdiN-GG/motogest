@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p D:/ReactNative/Motoca/apps D:/ReactNative/Motoca/packages/types/src D:/ReactNative/Motoca/apps/api/src D:/ReactNative/Motoca/apps/web/src/pages)",
+      "Bash(git -C D:/ReactNative/Motoca mv motoca apps/mobile)",
+      "Bash(git *)",
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(gunzip -c \"C:\\\\Users\\\\walli\\\\.claude\\\\projects\\\\D--ReactNative-Motoca\\\\e797e8dc-ad1e-4ca9-a335-5836074efe08\\\\tool-results\\\\webfetch-1777516890737-ai1e8r.bin\")",
+      "Bash(tar -t)",
+      "Bash(tar -xO motoca/chats/chat1.md)",
+      "Bash(tar -xO \"motoca/project/Fluxo Completo.html\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/styles.css\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/mg-primitives.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/screens-auth.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/screens-1.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/screens-2.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/screens-3.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/screens-4.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/screens-5.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/screens-mapa.jsx\")",
+      "Bash(tar -xO \"motoca/project/design_handoff_motogest/app.jsx\")",
+      "Bash(pnpm install *)",
+      "Bash(gunzip -c \"C:\\\\Users\\\\walli\\\\.claude\\\\projects\\\\D--ReactNative-Motoca\\\\e797e8dc-ad1e-4ca9-a335-5836074efe08\\\\tool-results\\\\webfetch-1777543476664-7tykmy.bin\")",
+      "Bash(node *)"
+    ]
+  }
+}

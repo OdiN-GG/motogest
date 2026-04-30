@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MotoGest — Fluxo completo de telas</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  html, body { width: 100%; height: 100%; margin: 0; }
+  body {
+    background: #0A0A0A;
+    color: #fff;
+    font-family: var(--mg-sans, system-ui);
+  }
+  #app-root { width: 100%; height: 100vh; }
+
+  /* Reset for canvas — make iOS frame fit nicely */
+  .flow-frame {
+    width: 402px;
+    height: 874px;
+    background: #050505;
+    border-radius: 48px;
+    border: 8px solid #1A1A1A;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+    position: relative;
+  }
+  .flow-frame iframe {
+    width: 100%; height: 100%; border: none;
+    background: transparent;
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="app-root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+
+const SCREENS = [
+  // AUTH
+  { id: 'splash',      label: '01 · Splash',           group: 'auth',     start: 'splash' },
+  { id: 'login',       label: '02 · Login',            group: 'auth',     start: 'login' },
+  { id: 'cadastro',    label: '03 · Cadastro',         group: 'auth',     start: 'cadastro' },
+  { id: 'esqueci',     label: '04 · Recuperar senha',  group: 'auth',     start: 'esqueci' },
+  // ONBOARDING
+  { id: 'onboarding',  label: '05 · Onboarding',       group: 'onboard',  start: 'onboarding' },
+  // CORE APP
+  { id: 'dashboard',   label: '06 · Dashboard',        group: 'core',     start: 'dashboard' },
+  { id: 'corrida',     label: '07 · Corrida ativa',    group: 'core',     start: 'corrida' },
+  { id: 'abastecimento', label: '08 · Abastecimento',  group: 'core',     start: 'abastecimento' },
+  // MOTO
+  { id: 'manutencao',  label: '09 · Manutenção',       group: 'moto',     start: 'manutencao' },
+  { id: 'perfil',      label: '10 · Perfil da moto',   group: 'moto',     start: 'perfil' },
+  // GANHOS
+  { id: 'ganhos',      label: '11 · Ganhos',           group: 'ganhos',   start: 'ganhos' },
+  { id: 'relatorio',   label: '12 · Relatório mensal', group: 'ganhos',   start: 'relatorio' },
+  { id: 'metas',       label: '13 · Metas',            group: 'ganhos',   start: 'metas' },
+  // SERVIÇOS
+  { id: 'mapa',        label: '14 · Mapa (postos/oficinas)', group: 'servicos', start: 'mapa' },
+];
+
+const GROUPS = [
+  { id: 'auth',     title: 'Autenticação',     desc: 'Splash → Login → Cadastro / Recuperar senha' },
+  { id: 'onboard',  title: 'Onboarding',       desc: 'Apresentação inicial · 3 slides' },
+  { id: 'core',     title: 'Core · Dia-a-dia', desc: 'Dashboard, corrida ao vivo e abastecimento' },
+  { id: 'moto',     title: 'Moto',             desc: 'Manutenção preventiva e perfil do veículo' },
+  { id: 'ganhos',   title: 'Ganhos',           desc: 'Análise de receita, relatórios e metas' },
+  { id: 'servicos', title: 'Serviços nas redondezas', desc: 'Postos, oficinas e acessórios' },
+];
+
+function ScreenFrame({ start }) {
+  const src = `MotoGest.html?screen=${start}`;
+  return (
+    <div className="flow-frame">
+      <iframe src={src} title={start} />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas>
+      {GROUPS.map(g => (
+        <DCSection key={g.id} id={g.id} title={g.title} subtitle={g.desc}>
+          {SCREENS.filter(s => s.group === g.id).map(s => (
+            <DCArtboard key={s.id} id={s.id} label={s.label} width={402} height={874}>
+              <ScreenFrame start={s.start} />
+            </DCArtboard>
+          ))}
+        </DCSection>
+      ))}
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('app-root')).render(<App />);
+</script>
+</body>
+</html>

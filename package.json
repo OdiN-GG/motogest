@@ -1,0 +1,28 @@
+{
+  "name": "motoca-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "dev:mobile": "turbo dev --filter=@motoca/mobile",
+    "dev:api": "turbo dev --filter=@motoca/api",
+    "dev:web": "turbo dev --filter=@motoca/web"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "~5.9.2"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "pnpm": {
+    "overrides": {
+      "hermes-parser": ">=0.23.0"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "lucide-react-native>react": "19",
+        "react-native-svg>react": "19"
+      }
+    }
+  }
+}

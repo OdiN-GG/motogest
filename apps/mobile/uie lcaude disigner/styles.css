@@ -1,0 +1,335 @@
+/* MotoGest design system */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --mg-bg: #0F0F0F;
+  --mg-card: #161616;
+  --mg-card-2: #1C1C1C;
+  --mg-border: #242424;
+  --mg-border-2: #2E2E2E;
+  --mg-primary: #FF5E1A;
+  --mg-primary-soft: rgba(255, 94, 26, 0.12);
+  --mg-primary-glow: rgba(255, 94, 26, 0.35);
+  --mg-green: #2ECC71;
+  --mg-green-soft: rgba(46, 204, 113, 0.12);
+  --mg-red: #FF4444;
+  --mg-red-soft: rgba(255, 68, 68, 0.12);
+  --mg-yellow: #FFB020;
+  --mg-yellow-soft: rgba(255, 176, 32, 0.12);
+  --mg-text: #F5F5F5;
+  --mg-text-2: #A8A8A8;
+  --mg-text-3: #666666;
+  --mg-serif: "DM Serif Display", "Times New Roman", serif;
+  --mg-sans: "DM Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: var(--mg-sans);
+  background: #050505;
+  color: var(--mg-text);
+  overflow: hidden;
+}
+
+.mg-screen {
+  position: absolute;
+  inset: 0;
+  background: var(--mg-bg);
+  color: var(--mg-text);
+  font-family: var(--mg-sans);
+  overflow: hidden;
+}
+
+.mg-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.mg-scroll::-webkit-scrollbar { display: none; }
+
+.mg-h1 { font-family: var(--mg-serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
+.mg-num { font-family: var(--mg-serif); font-weight: 400; font-feature-settings: "tnum"; }
+.mg-label { font-family: var(--mg-sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mg-text-3); font-weight: 500; }
+.mg-body { font-family: var(--mg-sans); font-size: 14px; color: var(--mg-text-2); line-height: 1.45; }
+
+/* card */
+.mg-card {
+  background: var(--mg-card);
+  border: 1px solid var(--mg-border);
+  border-radius: 20px;
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background 120ms;
+}
+.mg-card.pressable:active {
+  transform: scale(0.97);
+  background: var(--mg-card-2);
+}
+
+/* chip / pill */
+.mg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: var(--mg-card);
+  border: 1px solid var(--mg-border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mg-text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 150ms ease;
+}
+.mg-chip.active {
+  background: var(--mg-primary-soft);
+  border-color: var(--mg-primary);
+  color: var(--mg-primary);
+}
+
+/* badge */
+.mg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.mg-badge.ok { background: var(--mg-green-soft); color: var(--mg-green); }
+.mg-badge.warn { background: var(--mg-yellow-soft); color: var(--mg-yellow); }
+.mg-badge.danger { background: var(--mg-red-soft); color: var(--mg-red); }
+.mg-badge.primary { background: var(--mg-primary-soft); color: var(--mg-primary); }
+
+/* progress bar */
+.mg-bar {
+  position: relative;
+  height: 6px;
+  width: 100%;
+  background: var(--mg-border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.mg-bar > .fill {
+  position: absolute;
+  inset: 0;
+  background: var(--mg-primary);
+  border-radius: 100px;
+  width: 0;
+  transform-origin: left center;
+  transition: width 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* primary button */
+.mg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--mg-primary);
+  color: #0F0F0F;
+  font-family: var(--mg-sans);
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 120ms ease, filter 120ms ease;
+  letter-spacing: -0.01em;
+}
+.mg-btn:active { transform: scale(0.97); filter: brightness(1.05); }
+.mg-btn.ghost { background: var(--mg-card); color: var(--mg-text); border: 1px solid var(--mg-border); }
+.mg-btn.danger { background: var(--mg-red); color: #fff; }
+
+/* keyframes */
+@keyframes mgFadeInDown {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mgSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes mgPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.85; }
+}
+@keyframes mgPulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes mgBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes mgSpin {
+  to { transform: rotate(360deg); }
+}
+
+.mg-fade-in-down {
+  animation: mgFadeInDown 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.mg-fade-in {
+  animation: mgFadeIn 400ms ease both;
+}
+.mg-slide-up {
+  animation: mgSlideUp 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.mg-pulse {
+  animation: mgPulse 1.6s ease-in-out infinite;
+}
+.mg-blink {
+  animation: mgBlink 1.4s ease-in-out infinite;
+}
+
+/* tab bar */
+.mg-tabbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 84px;
+  background: rgba(15, 15, 15, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--mg-border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-bottom: 22px;
+  z-index: 5;
+}
+.mg-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--mg-text-3);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 150ms ease;
+  position: relative;
+}
+.mg-tab.active { color: var(--mg-primary); }
+.mg-tab .icon-wrap {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mg-tab.active .icon-wrap {
+  transform: scale(1.18) translateY(-2px);
+}
+
+/* nav header */
+.mg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 8px;
+}
+.mg-back {
+  width: 38px;
+  height: 38px;
+  border-radius: 100px;
+  background: var(--mg-card);
+  border: 1px solid var(--mg-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--mg-text);
+}
+.mg-back:active { transform: scale(0.94); }
+
+/* input */
+.mg-input {
+  background: var(--mg-card);
+  border: 1px solid var(--mg-border);
+  border-radius: 16px;
+  padding: 16px;
+  color: var(--mg-text);
+  font-family: var(--mg-sans);
+  font-size: 16px;
+  width: 100%;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+.mg-input:focus { border-color: var(--mg-primary); }
+.mg-input::placeholder { color: var(--mg-text-3); }
+
+/* shimmery placeholder */
+.mg-placeholder {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--mg-card) 0 8px,
+    var(--mg-card-2) 8px 16px
+  );
+  border-radius: 16px;
+  border: 1px solid var(--mg-border);
+}
+
+/* small icon button */
+.mg-icon-btn {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--mg-card);
+  border: 1px solid var(--mg-border);
+  border-radius: 100px;
+  color: var(--mg-text-2);
+  cursor: pointer;
+}
+.mg-icon-btn:active { transform: scale(0.94); }
+
+/* segmented */
+.mg-seg {
+  display: flex;
+  background: var(--mg-card);
+  border: 1px solid var(--mg-border);
+  border-radius: 100px;
+  padding: 4px;
+}
+.mg-seg > button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--mg-text-2);
+  padding: 8px 12px;
+  border-radius: 100px;
+  font-family: var(--mg-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.mg-seg > button.active {
+  background: var(--mg-primary);
+  color: #0F0F0F;
+  font-weight: 600;
+}
+
+/* haptic flash */
+@keyframes mgFlash {
+  0% { background: var(--mg-primary); }
+  100% { background: transparent; }
+}
+.mg-flash::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--mg-primary);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  animation: mgFlash 280ms ease;
+}

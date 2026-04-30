@@ -1,0 +1,14 @@
+{
+  "name": "@motoca/web",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "astro preview"
+  },
+  "dependencies": {
+    "@motoca/types": "workspace:*",
+    "astro": "^5.0.0"
+  }
+}
